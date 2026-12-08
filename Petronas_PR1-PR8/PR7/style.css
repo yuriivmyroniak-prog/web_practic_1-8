@@ -1,0 +1,563 @@
+/* === Базове скидання та семантичні блоки (ПР№7: Градієнти, Тіні, Анімації) === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+header,
+nav,
+main,
+section,
+article,
+aside,
+footer,
+figure {
+  display: block;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 86px;
+}
+
+body {
+  background-color: #f4f8f8;
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  color: #0f172a;
+  line-height: 1.6;
+  padding-top: 74px;
+}
+
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* === Шапка та анімована навігація === */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #071216 0%, #0d2329 100%);
+  border-bottom: 3px solid #00a19b;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  z-index: 1000;
+  padding: 16px 0;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+}
+
+.logo-dot,
+.logo-accent {
+  color: #14d4c8;
+  font-weight: 600;
+}
+
+.brand-logo:hover {
+  color: #14d4c8;
+  text-decoration: none;
+}
+
+header nav ul {
+  display: flex;
+  gap: 18px;
+  list-style: none;
+}
+
+header nav a {
+  position: relative;
+  color: #f1f5f9;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+header nav a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  background-color: #14d4c8;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+header nav a:hover {
+  color: #14d4c8;
+  text-shadow: 0 0 8px rgba(20, 212, 200, 0.55);
+  text-decoration: none;
+}
+
+header nav a:hover::after {
+  transform: scaleX(1);
+}
+
+/* === Hero-секція з лінійним градієнтом та text-shadow === */
+.page-section {
+  padding: 64px 0;
+}
+
+.hero-section {
+  background: linear-gradient(135deg, #063537 0%, #006f6b 52%, #009c95 100%);
+  color: #ffffff;
+}
+
+.hero-section #page-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 10px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.hero-section .section-title {
+  text-align: center;
+  font-size: 20px;
+  color: #d1fae5;
+  font-weight: 500;
+  margin-bottom: 26px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.hero-section .card {
+  color: #0f172a;
+}
+
+.section-light {
+  background-color: #ffffff;
+}
+
+.section-tinted {
+  background-color: #edf5f5;
+}
+
+.section-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #005552;
+  margin-bottom: 22px;
+}
+
+.section-title-center {
+  text-align: center;
+}
+
+.subsection-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-top: 20px;
+  margin-bottom: 12px;
+}
+
+.subsection-title:first-child {
+  margin-top: 0;
+}
+
+/* === Картки з багатошаровими тінями та ефектом «ширяння» === */
+.card {
+  background-color: #ffffff;
+  padding: 28px;
+  border: 1px solid #dbe5e5;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+}
+
+.card-featured {
+  position: relative;
+  padding-top: 36px;
+}
+
+span.badge {
+  position: absolute;
+  top: -13px;
+  right: 20px;
+  background: linear-gradient(90deg, #006d69, #00a19b);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 122, 120, 0.38);
+}
+
+/* === Довідковий блок <aside> з радіальним градієнтом === */
+.info-aside {
+  margin-top: 26px;
+  background: radial-gradient(circle at top left, #f0fdfa, #ccfbf1);
+  border-left: 5px solid #007a78;
+  border-radius: 0 10px 10px 0;
+  padding: 20px 24px;
+  font-size: 15px;
+  font-style: italic;
+  color: #134e4a;
+  box-shadow: 0 4px 10px rgba(0, 122, 120, 0.1);
+}
+
+.info-aside h3 {
+  font-size: 17px;
+  font-style: normal;
+  color: #005552;
+  margin-bottom: 8px;
+}
+
+/* === Текст, акценти, посилання та списки === */
+p {
+  margin-bottom: 14px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.intro {
+  font-size: 17px;
+  font-style: italic;
+  color: #0f172a;
+}
+
+strong {
+  color: #005552;
+}
+
+em {
+  color: #0f6b63;
+}
+
+.highlight {
+  background-color: #ccfbf1;
+  color: #064e3b;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+a {
+  color: #006663;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: #0b161a;
+  text-decoration: underline;
+}
+
+ul.feature-list,
+ol.steps-list {
+  padding-left: 24px;
+  margin-bottom: 16px;
+}
+
+ul.feature-list {
+  list-style-type: square;
+}
+
+ol.steps-list {
+  list-style-type: decimal-leading-zero;
+  margin-bottom: 0;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* === Таблиця === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+th {
+  background-color: #0b161a;
+  color: #14d4c8;
+  font-weight: 600;
+}
+
+tbody tr {
+  transition: background-color 0.25s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+tbody tr:hover {
+  background-color: #e6f7f6;
+}
+
+/* === Галерея з ефектом плавного наближення (scale 1.08) === */
+.hero-img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.gallery-lead {
+  color: #334155;
+  margin-bottom: 20px;
+}
+
+.grid-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery-item {
+  overflow: hidden;
+  border-radius: 10px;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.3s ease;
+}
+
+.gallery-item:hover {
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.18);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease-out;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* === Форма з внутрішніми тінями та градієнтною кнопкою === */
+.form-lead {
+  text-align: center;
+  color: #334155;
+  max-width: 600px;
+  margin: 0 auto 24px;
+}
+
+form.contact-form {
+  display: block;
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  padding: 28px;
+  border: 1px solid #d1dede;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+  border-color: #007a78;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.04), 0 0 0 3px rgba(0, 122, 120, 0.24);
+}
+
+.form-fieldset {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+
+.form-fieldset legend {
+  font-weight: 600;
+  color: #0f172a;
+  padding: 0 6px;
+}
+
+.radio-group {
+  display: flex;
+  gap: 24px;
+  margin-top: 6px;
+}
+
+.radio-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.radio-item label {
+  margin-bottom: 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox-group label {
+  display: inline;
+  margin-bottom: 0;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #007a78;
+  cursor: pointer;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 14px 20px;
+  background-image: linear-gradient(to right, #006d69, #00a19b);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 109, 105, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px -3px rgba(0, 109, 105, 0.4);
+  filter: brightness(1.06);
+}
+
+button[type="submit"]:active {
+  transform: translateY(1px);
+  box-shadow: 0 3px 6px rgba(0, 109, 105, 0.3);
+}
+
+/* === Футер === */
+.site-footer {
+  background-color: #0b161a;
+  color: #e2e8f0;
+  text-align: center;
+  padding: 28px 0;
+  font-size: 14px;
+}
+
+.site-footer p {
+  margin-bottom: 6px;
+}
+
+.site-footer strong {
+  color: #ffffff;
+}
+
+.site-footer a {
+  color: #14d4c8;
+}
+
+.site-footer a:hover {
+  color: #ffffff;
+}
+
+/* === Плаваюча кнопка повернення нагору === */
+.btn-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #006d69, #00a19b);
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  z-index: 999;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.btn-top:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px rgba(0, 109, 105, 0.42);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.btn-top:active {
+  transform: translateY(1px);
+}

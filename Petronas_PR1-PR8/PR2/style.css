@@ -1,0 +1,82 @@
+/* === Загальні правила для сторінки (ПР№2) === */
+body {
+  background-color: #f4f8f8;
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+/* === Шапка та заголовки === */
+#main-header {
+  background-color: #0b161a;
+  color: #ffffff;
+  text-align: center;
+}
+
+#page-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #14d4c8;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #005e5b;
+  text-align: left;
+}
+
+.subsection-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #334155;
+  text-align: left;
+}
+
+/* === Текстові елементи та акценти === */
+.intro {
+  font-size: 18px;
+  font-style: italic;
+  color: #0f172a;
+}
+
+strong {
+  color: #005e5b;
+  font-weight: 700;
+}
+
+em {
+  color: #0f766e;
+  font-style: italic;
+}
+
+.highlight {
+  background-color: #ccfbf1;
+  color: #064e3b;
+  font-weight: 600;
+}
+
+/* === Посилання === */
+a {
+  color: #007a78;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #0b161a;
+  text-decoration: underline;
+}
+
+/* === Списки === */
+ul.feature-list {
+  list-style-type: square;
+  color: #1e293b;
+}
+
+ol.steps-list {
+  list-style-type: decimal-leading-zero;
+  color: #334155;
+}

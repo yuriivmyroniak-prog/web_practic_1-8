@@ -1,0 +1,170 @@
+/* === Крок 1: Глобальне скидання та модель border-box (ПР№3) === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f0f5f5;
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  color: #1e293b;
+  line-height: 1.6;
+  padding-bottom: 40px;
+}
+
+/* === Шапка === */
+#main-header {
+  background-color: #0b161a;
+  color: #ffffff;
+  padding: 28px 0;
+  margin-bottom: 30px;
+  border-bottom: 4px solid #00a19b;
+}
+
+#page-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #14d4c8;
+  text-align: center;
+}
+
+/* === Контейнер-обгортка === */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+/* === Блоки-картки === */
+.card {
+  background-color: #ffffff;
+  padding: 24px;
+  border: 1px solid #e0e7e7;
+  border-radius: 8px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* === Типографіка всередині карток === */
+.section-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #005e5b;
+  margin-bottom: 14px;
+}
+
+.subsection-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 16px;
+}
+
+p {
+  margin-bottom: 14px;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.intro {
+  font-size: 17px;
+  font-style: italic;
+  color: #0f172a;
+}
+
+strong {
+  color: #005e5b;
+}
+
+em {
+  color: #0f766e;
+}
+
+.highlight {
+  background-color: #ccfbf1;
+  color: #064e3b;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* === Посилання === */
+a {
+  color: #007a78;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #0b161a;
+  text-decoration: underline;
+}
+
+/* === Списки === */
+ul.feature-list,
+ol.steps-list {
+  padding-left: 24px;
+  margin-bottom: 22px;
+}
+
+ul.feature-list {
+  list-style-type: square;
+}
+
+ol.steps-list {
+  list-style-type: decimal-leading-zero;
+  margin-bottom: 0;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+/* === Таблиця === */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th,
+td {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  text-align: left;
+}
+
+th {
+  background-color: #005e5b;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+/* === Зображення та галерея === */
+.hero-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.gallery {
+  text-align: center;
+}
+
+.gallery img {
+  width: 280px;
+  height: 192px;
+  object-fit: cover;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  margin: 8px;
+}
